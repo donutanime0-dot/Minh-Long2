@@ -15,34 +15,12 @@
       --cyan: #00e5ff;
       --cyan-glow: rgba(0, 229, 255, 0.35);
       --orange: #ff6a00;
-      --orange-glow: rgba(255, 106, 0, 0.35);
       --text-main: #eaf4ff;
       --text-dim: #9bb4ce;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    ::-webkit-scrollbar {
-      width: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #050a10;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: rgba(0, 229, 255, 0.4);
-      border-radius: 4px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: var(--cyan);
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
       background-color: var(--bg-void);
@@ -59,121 +37,12 @@
       overflow-x: hidden;
     }
 
-    /* Subtle CRT Scanline Overlay */
-    body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background: repeating-linear-gradient(
-        to bottom,
-        transparent 0px,
-        transparent 3px,
-        rgba(0, 229, 255, 0.02) 4px
-      );
-      pointer-events: none;
-      z-index: 999;
-    }
-
-    /* ========== BOOT SCREEN ANIMATION ========== */
-    #boot-screen {
-      position: fixed;
-      inset: 0;
-      background: #03070c;
-      z-index: 9999;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      cursor: pointer;
-      transition: opacity 0.6s ease, visibility 0.6s ease;
-    }
-
-    #boot-screen.hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .boot-logo {
-      font-family: 'Orbitron', sans-serif;
-      font-size: clamp(1.2rem, 3vw, 2rem);
-      font-weight: 900;
-      letter-spacing: 4px;
-      color: var(--cyan);
-      text-shadow: 0 0 20px var(--cyan-glow);
-      margin-bottom: 8px;
-      text-align: center;
-      animation: pulseText 1.2s infinite alternate;
-    }
-
-    .boot-sub {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.78rem;
-      letter-spacing: 2.5px;
-      color: var(--orange);
-      margin-bottom: 24px;
-      text-align: center;
-    }
-
-    .boot-bar-wrap {
-      width: min(420px, 90vw);
-      height: 10px;
-      border: 1px solid var(--cyan);
-      padding: 2px;
-      background: rgba(0, 229, 255, 0.08);
-      margin-bottom: 12px;
-    }
-
-    .boot-bar-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--orange), var(--cyan));
-      box-shadow: 0 0 12px var(--cyan-glow);
-      transition: width 0.08s linear;
-    }
-
-    .boot-log {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.72rem;
-      color: var(--text-dim);
-      letter-spacing: 1.5px;
-      min-height: 1.2em;
-      text-align: center;
-    }
-
-    .boot-skip {
-      margin-top: 18px;
-      font-size: 0.72rem;
-      color: rgba(155, 180, 206, 0.6);
-      letter-spacing: 1px;
-    }
-
-    @keyframes pulseText {
-      from { opacity: 0.75; }
-      to { opacity: 1; text-shadow: 0 0 28px var(--cyan); }
-    }
-
-    /* Main Content Reveal Animation */
-    .reveal-item {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.65s ease, transform 0.65s ease;
-    }
-    .reveal-item.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* HUD TOP BAR */
     .hud-header {
       text-align: center;
       padding: 28px 20px 22px;
       border-bottom: 2px solid var(--orange);
       background: linear-gradient(180deg, rgba(5, 10, 16, 0.95) 0%, rgba(11, 21, 34, 0.85) 100%);
       box-shadow: 0 4px 25px rgba(0, 0, 0, 0.7);
-      position: relative;
-      z-index: 10;
     }
 
     .hud-sub {
@@ -194,7 +63,6 @@
       text-shadow: 0 0 15px var(--cyan-glow);
     }
 
-    /* MAIN CONTAINER */
     .container {
       width: 96%;
       max-width: 1500px;
@@ -204,7 +72,6 @@
       gap: 28px;
     }
 
-    /* HERO / PROFILE OVERVIEW */
     .hero-grid {
       display: grid;
       grid-template-columns: 340px 1fr;
@@ -222,30 +89,6 @@
       backdrop-filter: blur(8px);
     }
 
-    .hud-panel::before,
-    .hud-panel::after {
-      content: "";
-      position: absolute;
-      width: 14px;
-      height: 14px;
-      border-color: var(--cyan);
-      border-style: solid;
-      pointer-events: none;
-    }
-
-    .hud-panel::before {
-      top: -1px;
-      left: -1px;
-      border-width: 2px 0 0 2px;
-    }
-
-    .hud-panel::after {
-      bottom: -1px;
-      right: -1px;
-      border-width: 0 2px 2px 0;
-    }
-
-    /* AVATAR BOX */
     .avatar-frame {
       width: 100%;
       height: 360px;
@@ -280,7 +123,6 @@
       justify-content: space-between;
     }
 
-    /* INTRO & NAV */
     .intro-box {
       display: flex;
       flex-direction: column;
@@ -330,14 +172,11 @@
       border-radius: 4px;
       font-weight: 600;
       font-size: 0.95rem;
-      transition: all 0.25s ease;
     }
 
     .nav-btn:hover {
       background: rgba(0, 229, 255, 0.2);
       border-color: var(--cyan);
-      box-shadow: 0 0 15px var(--cyan-glow);
-      transform: translateY(-2px);
     }
 
     .nav-btn span.roman {
@@ -347,7 +186,6 @@
       font-weight: 800;
     }
 
-    /* SECTION HEADERS */
     .section-header {
       display: flex;
       align-items: center;
@@ -366,7 +204,6 @@
       font-family: 'Orbitron', sans-serif;
       font-size: 1.2rem;
       font-weight: 700;
-      color: var(--text-main);
     }
 
     .section-badge {
@@ -389,7 +226,6 @@
       background: rgba(0, 255, 157, 0.08);
     }
 
-    /* BIO INFO GRID */
     .bio-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -417,7 +253,6 @@
       color: #ffffff;
     }
 
-    /* MEDIA, HOBBY & CLUB CARDS */
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -429,15 +264,8 @@
       border: 1px solid rgba(0, 229, 255, 0.25);
       border-radius: 5px;
       overflow: hidden;
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
       display: flex;
       flex-direction: column;
-    }
-
-    .media-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--orange);
-      box-shadow: 0 6px 20px rgba(255, 106, 0, 0.2);
     }
 
     .media-thumb {
@@ -448,16 +276,13 @@
       border-bottom: 1px solid rgba(0, 229, 255, 0.2);
     }
 
-    .media-thumb.logo-fit {
-      background: #0b1624;
-    }
+    .media-thumb.logo-fit { background: #0b1624; }
 
     .media-thumb img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.35s ease;
     }
 
     .media-thumb.logo-fit img {
@@ -465,14 +290,7 @@
       padding: 6px;
     }
 
-    .media-card:hover .media-thumb img {
-      transform: scale(1.05);
-    }
-
-    .media-body {
-      padding: 16px;
-      flex: 1;
-    }
+    .media-body { padding: 16px; flex: 1; }
 
     .media-category {
       font-family: 'Orbitron', sans-serif;
@@ -490,12 +308,8 @@
       margin-bottom: 6px;
     }
 
-    .media-desc {
-      font-size: 0.92rem;
-      color: var(--text-dim);
-    }
+    .media-desc { font-size: 0.92rem; color: var(--text-dim); }
 
-    /* SPOTIFY EMBED BOX */
     .spotify-box {
       margin-top: 22px;
       padding: 16px;
@@ -522,7 +336,6 @@
       border: 0;
     }
 
-    /* YOUTUBE VIDEO SECTION */
     .video-container {
       position: relative;
       width: 100%;
@@ -543,7 +356,6 @@
       border: 0;
     }
 
-    /* FOOTER */
     .hud-footer {
       text-align: center;
       margin-top: 40px;
@@ -555,42 +367,22 @@
     }
 
     @media (max-width: 900px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
-      }
-      .container {
-        width: 98%;
-        padding: 0 10px;
-      }
-      .avatar-frame {
-        height: 300px;
-      }
+      .hero-grid { grid-template-columns: 1fr; }
+      .container { width: 98%; padding: 0 10px; }
+      .avatar-frame { height: 300px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- MÀN HÌNH KHỞI ĐỘNG (BOOT ANIMATION) -->
-  <div id="boot-screen">
-    <div class="boot-logo">SHATTERDOME // TERMINAL</div>
-    <div class="boot-sub">MARK-I CHERNO ALPHA • NEURAL HANDSHAKE</div>
-    <div class="boot-bar-wrap">
-      <div class="boot-bar-fill" id="boot-bar"></div>
-    </div>
-    <div class="boot-log" id="boot-log">INITIALIZING SYSTEM... 0%</div>
-    <div class="boot-skip">(Bấm vào màn hình để bỏ qua)</div>
-  </div>
-
-  <!-- TOP HUD BANNER -->
-  <header class="hud-header reveal-item">
+  <header class="hud-header">
     <div class="hud-sub">PPDC // JAEGER PILOT DOSSIER • MARK-I CHERNO ALPHA</div>
     <h1 class="hud-title">GIỚI THIỆU VỀ BẢN THÂN</h1>
   </header>
 
   <main class="container">
 
-    <!-- HERO SECTION -->
-    <section class="hero-grid reveal-item">
+    <section class="hero-grid">
       <div class="hud-panel">
         <div class="avatar-frame">
           <img src="avatar.jpg" alt="Phạm Minh Long">
@@ -609,97 +401,52 @@
         </p>
 
         <nav class="nav-grid">
-          <a href="#info" class="nav-btn">
-            <span><span class="roman">I</span>Thông tin cơ bản</span>
-            <span>↓</span>
-          </a>
-          <a href="#hobby" class="nav-btn">
-            <span><span class="roman">II</span>Sở thích &amp; Gym</span>
-            <span>↓</span>
-          </a>
-          <a href="#media" class="nav-btn">
-            <span><span class="roman">III</span>Phim, Anime &amp; Âm nhạc</span>
-            <span>↓</span>
-          </a>
-          <a href="#clubs" class="nav-btn">
-            <span><span class="roman">IV</span>CLB THPT Hòn Gai</span>
-            <span>↓</span>
-          </a>
-          <a href="#university" class="nav-btn">
-            <span><span class="roman">V</span>Đại học &amp; Video</span>
-            <span>↓</span>
-          </a>
+          <a href="#info" class="nav-btn"><span><span class="roman">I</span>Thông tin cơ bản</span><span>↓</span></a>
+          <a href="#hobby" class="nav-btn"><span><span class="roman">II</span>Sở thích &amp; Gym</span><span>↓</span></a>
+          <a href="#media" class="nav-btn"><span><span class="roman">III</span>Phim, Anime &amp; Âm nhạc</span><span>↓</span></a>
+          <a href="#clubs" class="nav-btn"><span><span class="roman">IV</span>CLB THPT Hòn Gai</span><span>↓</span></a>
+          <a href="#university" class="nav-btn"><span><span class="roman">V</span>Đại học &amp; Video</span><span>↓</span></a>
         </nav>
       </div>
     </section>
 
-    <!-- SECTION I: THÔNG TIN CƠ BẢN -->
-    <section id="info" class="hud-panel reveal-item">
+    <section id="info" class="hud-panel">
       <div class="section-header">
-        <div class="section-title">
-          <span class="section-badge">I</span>
-          <span>Thông tin cơ bản</span>
-        </div>
+        <div class="section-title"><span class="section-badge">I</span><span>Thông tin cơ bản</span></div>
         <span class="status-tag">VERIFIED</span>
       </div>
-
       <div class="bio-grid">
-        <div class="bio-item">
-          <div class="bio-label">Họ và tên</div>
-          <div class="bio-value">Phạm Minh Long</div>
-        </div>
-        <div class="bio-item">
-          <div class="bio-label">Ngày sinh</div>
-          <div class="bio-value">06 / 02 / 2009</div>
-        </div>
-        <div class="bio-item">
-          <div class="bio-label">Trường học</div>
-          <div class="bio-value">THPT Hòn Gai</div>
-        </div>
-        <div class="bio-item">
-          <div class="bio-label">Hệ điều hành</div>
-          <div class="bio-value">Android &amp; Windows</div>
-        </div>
+        <div class="bio-item"><div class="bio-label">Họ và tên</div><div class="bio-value">Phạm Minh Long</div></div>
+        <div class="bio-item"><div class="bio-label">Ngày sinh</div><div class="bio-value">06 / 02 / 2009</div></div>
+        <div class="bio-item"><div class="bio-label">Trường học</div><div class="bio-value">THPT Hòn Gai</div></div>
+        <div class="bio-item"><div class="bio-label">Hệ điều hành</div><div class="bio-value">Android &amp; Windows</div></div>
       </div>
     </section>
 
-    <!-- SECTION II: SỞ THÍCH, GAMING & GYM -->
-    <section id="hobby" class="hud-panel reveal-item">
+    <section id="hobby" class="hud-panel">
       <div class="section-header">
-        <div class="section-title">
-          <span class="section-badge">II</span>
-          <span>Sở thích, Gaming &amp; Thể hình (Gym)</span>
-        </div>
+        <div class="section-title"><span class="section-badge">II</span><span>Sở thích, Gaming &amp; Thể hình (Gym)</span></div>
         <span class="status-tag">COMBAT READY</span>
       </div>
-
       <div class="cards-grid">
         <div class="media-card">
-          <div class="media-thumb">
-            <img src="doom.jpg" alt="DOOM Eternal">
-          </div>
+          <div class="media-thumb"><img src="doom.jpg" alt="DOOM Eternal"></div>
           <div class="media-body">
             <div class="media-category">FPS / ACTION</div>
             <h3 class="media-title">DOOM Eternal</h3>
             <p class="media-desc">Tốc độ cao, nhạc nền bùng nổ và cảm giác càn quét không khoan nhượng cực kỳ đã tay.</p>
           </div>
         </div>
-
         <div class="media-card">
-          <div class="media-thumb">
-            <img src="cs2.jpg" alt="Counter-Strike 2">
-          </div>
+          <div class="media-thumb"><img src="cs2.jpg" alt="Counter-Strike 2"></div>
           <div class="media-body">
             <div class="media-category">TACTICAL FPS</div>
             <h3 class="media-title">Counter-Strike 2</h3>
             <p class="media-desc">Đấu súng chiến thuật, rèn phản xạ và phối hợp đồng đội căng não từng round đấu.</p>
           </div>
         </div>
-
         <div class="media-card">
-          <div class="media-thumb">
-            <img src="gym.jpg" alt="Gym / Fitness">
-          </div>
+          <div class="media-thumb"><img src="gym.jpg" alt="Gym / Fitness"></div>
           <div class="media-body">
             <div class="media-category">STRENGTH TRAINING</div>
             <h3 class="media-title">Tập Gym &amp; Thể hình</h3>
@@ -709,52 +456,124 @@
       </div>
     </section>
 
-    <!-- SECTION III: PHIM, ANIME & ÂM NHẠC -->
-    <section id="media" class="hud-panel reveal-item">
+    <section id="media" class="hud-panel">
       <div class="section-header">
-        <div class="section-title">
-          <span class="section-badge">III</span>
-          <span>Phim, Anime &amp; Âm nhạc</span>
-        </div>
+        <div class="section-title"><span class="section-badge">III</span><span>Phim, Anime &amp; Âm nhạc</span></div>
         <span class="status-tag">ARCHIVED</span>
       </div>
-
       <div class="cards-grid">
         <div class="media-card">
-          <div class="media-thumb">
-            <img src="pacific-rim.jpg" alt="Pacific Rim">
-          </div>
+          <div class="media-thumb"><img src="pacific-rim.jpg" alt="Pacific Rim"></div>
           <div class="media-body">
             <div class="media-category">SCI-FI / MECHA MOVIE</div>
             <h3 class="media-title">Pacific Rim</h3>
             <p class="media-desc">Những cỗ máy khổng lồ Jaeger đối đầu Kaiju – nguồn cảm hứng thiết kế giao diện này.</p>
           </div>
         </div>
-
         <div class="media-card">
-          <div class="media-thumb">
-            <img src="death-note.jpg" alt="Death Note">
-          </div>
+          <div class="media-thumb"><img src="death-note.jpg" alt="Death Note"></div>
           <div class="media-body">
             <div class="media-category">ANIME / THRILLER</div>
             <h3 class="media-title">Death Note</h3>
             <p class="media-desc">Những màn đấu trí đỉnh cao, căng thẳng đến nghẹt thở giữa Light Yagami và L.</p>
           </div>
         </div>
-
         <div class="media-card">
-          <div class="media-thumb">
-            <img src="ngot.webp" alt="Ban nhạc Ngọt">
-          </div>
+          <div class="media-thumb"><img src="ngot.jpg" alt="Ban nhạc Ngọt"></div>
           <div class="media-body">
             <div class="media-category">INDIE BAND</div>
             <h3 class="media-title">Ngọt</h3>
             <p class="media-desc">Giai điệu Indie mộc mạc, gần gũi nhưng đầy chiều sâu để thư giãn sau giờ học.</p>
           </div>
         </div>
-
         <div class="media-card">
-          <div class="media-thumb">
-            <img src="thang-ngot.jpg" alt="Vũ Đinh Trọng Thắng">
+          <div class="media-thumb"><img src="thang-ngot.jpg" alt="Vũ Đinh Trọng Thắng"></div>
+          <div class="media-body">
+            <div class="media-category">ARTIST</div>
+            <h3 class="media-title">Thắng (Ngọt)</h3>
+            <p class="media-desc">Giọng ca và phong cách sáng tác độc đáo, mang đậm chất tự sự của tuổi trẻ.</p>
           </div>
-          <div cl
+        </div>
+      </div>
+
+      <div class="spotify-box">
+        <div class="spotify-label"><span>🎧</span><span>SPOTIFY // NGỌT &amp; THẮNG</span></div>
+        <iframe
+          src="https://open.spotify.com/embed/artist/0V2DfUrZvBuUReS1LFo5ZI?utm_source=generator&theme=0"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy">
+        </iframe>
+      </div>
+    </section>
+
+    <section id="clubs" class="hud-panel">
+      <div class="section-header">
+        <div class="section-title"><span class="section-badge">IV</span><span>Các Câu lạc bộ THPT Hòn Gai</span></div>
+        <span class="status-tag">ACTIVE SQUADS</span>
+      </div>
+      <div class="cards-grid">
+        <div class="media-card">
+          <div class="media-thumb logo-fit"><img src="1000012488.jpg" alt="Hon Gai Basketball Club"></div>
+          <div class="media-body">
+            <div class="media-category">SPORTS CLUB</div>
+            <h3 class="media-title">CLB Bóng rổ (HGBC)</h3>
+            <p class="media-desc">Nơi hội tụ đam mê trái bóng cam với tinh thần "Together We Rise" – nhiệt huyết, đoàn kết và bùng nổ trên sân.</p>
+          </div>
+        </div>
+        <div class="media-card">
+          <div class="media-thumb"><img src="1000012489.jpg" alt="Đội Hát &amp; Nhạc cụ THPT Hòn Gai"></div>
+          <div class="media-body">
+            <div class="media-category">MUSIC &amp; ART</div>
+            <h3 class="media-title">Đội Hát &amp; Nhạc cụ</h3>
+            <p class="media-desc">Tập hợp những giọng ca và tay chơi nhạc cụ tài năng, thổi hồn âm nhạc vào các sự kiện lớn của trường.</p>
+          </div>
+        </div>
+        <div class="media-card">
+          <div class="media-thumb logo-fit"><img src="1000012490.jpg" alt="Đội TNXK THPT Hòn Gai"></div>
+          <div class="media-body">
+            <div class="media-category">VOLUNTEER &amp; YOUTH</div>
+            <h3 class="media-title">Đội Thanh niên Xung kích (TNXK)</h3>
+            <p class="media-desc">Lực lượng nòng cốt giữ gìn nền nếp, hỗ trợ tổ chức sự kiện và lan tỏa tinh thần xung kích của Đoàn trường.</p>
+          </div>
+        </div>
+        <div class="media-card">
+          <div class="media-thumb logo-fit"><img src="1000012491.jpg" alt="CLB Cầu lông BMC THPT Hòn Gai"></div>
+          <div class="media-body">
+            <div class="media-category">SPORTS CLUB</div>
+            <h3 class="media-title">CLB Cầu lông (BMC)</h3>
+            <p class="media-desc">Sân chơi thể thao năng động dành cho các bạn yêu thích tốc độ, phản xạ và những pha đập cầu mãn nhãn.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="university" class="hud-panel">
+      <div class="section-header">
+        <div class="section-title"><span class="section-badge">V</span><span>Đại học mơ ước &amp; Video giới thiệu</span></div>
+        <span class="status-tag">GOAL TARGET</span>
+      </div>
+      <div style="display: grid; gap: 20px;">
+        <div class="bio-grid">
+          <div class="bio-item"><div class="bio-label">Nguyện vọng 1</div><div class="bio-value">Học viện An ninh nhân dân</div></div>
+          <div class="bio-item"><div class="bio-label">Nguyện vọng 2</div><div class="bio-value">Trường Đại học Sư phạm Hà Nội</div></div>
+          <div class="bio-item"><div class="bio-label">Nguyện vọng 3</div><div class="bio-value">Trường Đại học Y Hà Nội</div></div>
+        </div>
+        <div style="margin-top: 10px;">
+          <h3 style="font-family: 'Orbitron', sans-serif; font-size: 1rem; color: var(--cyan); margin-bottom: 12px;">📺 Video mục tiêu</h3>
+          <div class="video-container">
+            <iframe src="https://www.youtube-nocookie.com/embed/7ZpSkgaIx4M" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="hud-footer">
+    SHATTERDOME TERMINAL // DESIGNED FOR PHẠM MINH LONG • 2026
+  </footer>
+
+</body>
+</html>
+
+        
